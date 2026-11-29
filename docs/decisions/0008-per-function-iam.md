@@ -15,12 +15,12 @@ Each function gets the narrowest SAM policy template that covers its route:
 | Create | `DynamoDBWritePolicy` |
 | Get, List | `DynamoDBReadPolicy` |
 | Update, Delete | `DynamoDBCrudPolicy` |
-| Authorizer | `AWSSecretsManagerGetSecretValuePolicy`, scoped to one secret ARN |
+| Authorizer | Inline `ssm:GetParameter`, scoped to one parameter ARN ([0010](0010-parameter-store-for-the-api-key.md)) |
 
 ## Consequence
 
 A compromised read path cannot write. The create path cannot delete. The
-authorizer can read exactly one secret and touch nothing else. This is only
+authorizer can read exactly one parameter and touch nothing else. This is only
 possible because the functions are separate — a shared role would need the union,
 which is `Crud` for everything.
 

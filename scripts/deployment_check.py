@@ -76,7 +76,7 @@ checks = [
     ("HttpApi resource", "AWS::Serverless::HttpApi" in tmpl),
     ("DynamoDB table", "AWS::DynamoDB::Table" in tmpl),
     ("PAY_PER_REQUEST", "PAY_PER_REQUEST" in tmpl),
-    ("eu-central-1 in samconfig", "eu-central-1" in pathlib.Path("samconfig.toml").read_text()),
+    ("eu-north-1 in samconfig", "eu-north-1" in pathlib.Path("samconfig.toml").read_text()),
     ("Stack name device-registry-dev", "device-registry-dev" in pathlib.Path("samconfig.toml").read_text()),
     ("CAPABILITY_IAM", "CAPABILITY_IAM" in pathlib.Path("samconfig.toml").read_text()),
     ("python3.12 runtime", "python3.12" in tmpl),

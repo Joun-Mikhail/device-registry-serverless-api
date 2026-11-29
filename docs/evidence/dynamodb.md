@@ -11,7 +11,7 @@ screenshots of the DynamoDB table.
 
 ### 1 — Table overview (`dynamodb-table-overview.png`)
 
-1. Open [DynamoDB → Tables](https://eu-central-1.console.aws.amazon.com/dynamodbv2/home?region=eu-central-1#tables) in **eu-central-1**.
+1. Open [DynamoDB → Tables](https://eu-north-1.console.aws.amazon.com/dynamodbv2/home?region=eu-north-1#tables) in **eu-north-1**.
 2. Click **device-registry-dev**.
 3. Screenshot the **Overview** tab showing:
    - Table name: `device-registry-dev`

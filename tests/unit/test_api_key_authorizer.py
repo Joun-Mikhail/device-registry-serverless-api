@@ -7,19 +7,19 @@ from moto import mock_aws
 
 from authorizers import api_key_authorizer
 
-SECRET_NAME = "device-registry/api-key-test"
+PARAMETER_NAME = "/device-registry/test/api-key"
 GOOD_KEY = "s3cret-key-value"
 
 
 @pytest.fixture
 def api_key_secret(aws_credentials, monkeypatch):
-    """Create the secret in a mocked Secrets Manager and point the module at it."""
+    """Create the key as a SecureString in mocked SSM and point the module at it."""
     api_key_authorizer.reset_cache()
     with mock_aws():
-        client = boto3.client("secretsmanager", region_name="eu-central-1")
-        arn = client.create_secret(Name=SECRET_NAME, SecretString=GOOD_KEY)["ARN"]
-        monkeypatch.setenv("API_KEY_SECRET_ARN", arn)
-        yield arn
+        client = boto3.client("ssm", region_name="eu-central-1")
+        client.put_parameter(Name=PARAMETER_NAME, Value=GOOD_KEY, Type="SecureString")
+        monkeypatch.setenv("API_KEY_PARAMETER_NAME", PARAMETER_NAME)
+        yield PARAMETER_NAME
     api_key_authorizer.reset_cache()
 
 
@@ -61,16 +61,16 @@ class TestDenied:
 class TestFailsClosed:
     """Any misconfiguration must deny rather than raise or allow."""
 
-    def test_denies_when_the_secret_arn_is_not_configured(self, aws_credentials, monkeypatch):
+    def test_denies_when_the_parameter_name_is_not_configured(self, aws_credentials, monkeypatch):
         api_key_authorizer.reset_cache()
-        monkeypatch.delenv("API_KEY_SECRET_ARN", raising=False)
+        monkeypatch.delenv("API_KEY_PARAMETER_NAME", raising=False)
         result = api_key_authorizer.handler(_event({"x-api-key": GOOD_KEY}), None)
         assert result == {"isAuthorized": False}
 
-    def test_denies_when_the_secret_does_not_exist(self, aws_credentials, monkeypatch):
+    def test_denies_when_the_parameter_does_not_exist(self, aws_credentials, monkeypatch):
         api_key_authorizer.reset_cache()
         with mock_aws():
-            monkeypatch.setenv("API_KEY_SECRET_ARN", "does-not-exist")
+            monkeypatch.setenv("API_KEY_PARAMETER_NAME", "/does/not/exist")
             result = api_key_authorizer.handler(_event({"x-api-key": GOOD_KEY}), None)
         api_key_authorizer.reset_cache()
         assert result == {"isAuthorized": False}
@@ -81,23 +81,23 @@ class TestFailsClosed:
         assert api_key_authorizer.handler({"headers": "nonsense"}, None) == {"isAuthorized": False}
 
 
-class TestSecretHandling:
-    def test_the_secret_is_fetched_once_and_then_cached(self, api_key_secret, monkeypatch):
+class TestKeyHandling:
+    def test_the_parameter_is_fetched_once_and_then_cached(self, api_key_secret, monkeypatch):
         calls = []
         real_client = api_key_authorizer._client()
 
         class CountingClient:
-            def get_secret_value(self, **kwargs):
+            def get_parameter(self, **kwargs):
                 calls.append(kwargs)
-                return real_client.get_secret_value(**kwargs)
+                return real_client.get_parameter(**kwargs)
 
-        monkeypatch.setattr(api_key_authorizer, "_secrets_client", CountingClient())
+        monkeypatch.setattr(api_key_authorizer, "_ssm_client", CountingClient())
         api_key_authorizer._cached_key = None
 
         for _ in range(3):
             api_key_authorizer.handler(_event({"x-api-key": GOOD_KEY}), None)
 
-        assert len(calls) == 1, "the secret should be read once and served from cache after"
+        assert len(calls) == 1, "the parameter should be read once and served from cache after"
 
     def test_the_authorizer_never_logs_either_key(self, api_key_secret, caplog):
         with caplog.at_level("DEBUG", logger="authorizers.api_key_authorizer"):
@@ -108,8 +108,8 @@ class TestSecretHandling:
         assert "a-wrong-but-secret-value" not in emitted
 
     def test_debug_logging_does_not_leak_the_secret_via_the_aws_sdk(self, api_key_secret, caplog):
-        """botocore logs response bodies at DEBUG, and GetSecretValue's body holds
-        the key in clear text. LOG_LEVEL is operator-controlled, so the module pins
+        """botocore logs response bodies at DEBUG, and a decrypted GetParameter body
+        holds the key in clear text. LOG_LEVEL is operator-controlled, so the module pins
         the SDK loggers to INFO to keep the secret out of CloudWatch."""
         api_key_authorizer.reset_cache()
         with caplog.at_level("DEBUG"):

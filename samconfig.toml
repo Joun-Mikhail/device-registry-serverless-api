@@ -5,7 +5,7 @@ version = 0.1
 
 [default.global.parameters]
 stack_name = "device-registry-dev"
-region = "eu-central-1"
+region = "eu-north-1"
 confirm_changeset = true
 
 [default.build.parameters]
@@ -14,7 +14,7 @@ parallel = true
 
 [default.deploy.parameters]
 stack_name        = "device-registry-dev"
-region            = "eu-central-1"
+region            = "eu-north-1"
 capabilities      = "CAPABILITY_IAM"
 parameter_overrides = "Environment=dev"
 resolve_s3        = true

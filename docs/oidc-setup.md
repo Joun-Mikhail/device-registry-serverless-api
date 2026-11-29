@@ -22,7 +22,7 @@ aws iam create-open-id-connect-provider \
   --url https://token.actions.githubusercontent.com \
   --client-id-list sts.amazonaws.com \
   --thumbprint-list 6938fd4d98bab03faadb97b34396831e3780aea1 \
-  --region eu-central-1
+  --region eu-north-1
 ```
 
 If it already exists, skip this step.
@@ -131,6 +131,17 @@ aws iam attach-role-policy \
 aws iam attach-role-policy \
   --role-name device-registry-github-deploy \
   --policy-arn arn:aws:iam::aws:policy/CloudWatchLogsFullAccess
+
+# SSM Parameter Store: create the API key parameter if it does not exist yet
+# (scripts/create_api_key.py). Scoped to the one parameter.
+aws iam put-role-policy   --role-name device-registry-github-deploy   --policy-name device-registry-api-key-parameter   --policy-document "{
+    \"Version\": \"2012-10-17\",
+    \"Statement\": [{
+      \"Effect\": \"Allow\",
+      \"Action\": [\"ssm:PutParameter\"],
+      \"Resource\": \"arn:aws:ssm:eu-north-1:${ACCOUNT_ID}:parameter/device-registry/dev/api-key\"
+    }]
+  }"
 ```
 
 > **Note:** For a personal portfolio project, the broad managed policies above are

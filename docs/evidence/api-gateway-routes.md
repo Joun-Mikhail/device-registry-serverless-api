@@ -9,7 +9,7 @@ routes registered in API Gateway. Instructions below.
 
 ## How to capture
 
-1. Open the [AWS Console](https://console.aws.amazon.com/apigateway) and set the region to **eu-central-1**.
+1. Open the [AWS Console](https://console.aws.amazon.com/apigateway) and set the region to **eu-north-1**.
 2. Click **APIs** in the left sidebar.
 3. Click **device-registry-dev** (the HTTP API, not a REST API).
 4. In the left sidebar, click **Routes**.
@@ -38,14 +38,14 @@ routes registered in API Gateway. Instructions below.
 ```bash
 aws cloudformation describe-stacks \
   --stack-name device-registry-dev \
-  --region eu-central-1 \
+  --region eu-north-1 \
   --query "Stacks[0].Outputs[?OutputKey=='ApiBaseUrl'].OutputValue" \
   --output text
 ```
 
 Expected output format:
 ```
-https://<api-id>.execute-api.eu-central-1.amazonaws.com/dev
+https://<api-id>.execute-api.eu-north-1.amazonaws.com/dev
 ```
 
 Store this URL — you need it for Postman validation and the integration tests.

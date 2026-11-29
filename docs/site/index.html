@@ -152,7 +152,7 @@ python scripts/local_server.py --seed</code></pre>
   <tr><td>Storage</td><td>DynamoDB, with a secondary index for filtering by device type</td></tr>
   <tr><td>Infrastructure</td><td>AWS SAM — every resource declared in <code>template.yaml</code></td></tr>
   <tr><td>CI</td><td>GitHub Actions: tests, coverage gate, lint, secret scanning</td></tr>
-  <tr><td>API auth</td><td>Lambda authorizer validating an API key held in AWS Secrets Manager</td></tr>
+  <tr><td>API auth</td><td>Lambda authorizer validating an API key held in SSM Parameter Store (SecureString)</td></tr>
   <tr><td>Deployment auth</td><td>GitHub OIDC — no long-lived AWS keys stored anywhere</td></tr>
 </table>
 

@@ -36,4 +36,4 @@ repos:
         args: [--config-file=mypy.ini]
         pass_filenames: false
         additional_dependencies:
-          - boto3-stubs[dynamodb,secretsmanager]
+          - boto3-stubs[dynamodb,ssm]
