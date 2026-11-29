@@ -11,6 +11,23 @@ everything to date sits under Unreleased.
 ## [Unreleased]
 
 ### Added
+- **Live `dev` deployment** in `eu-north-1`, with the integration tests passing 12/12
+  against it and real captures in the README (API session, auth and CORS, browser
+  client, CloudWatch metrics and Logs Insights, deployed resources). The demo is
+  time-boxed: an EventBridge Scheduler job deletes the stack on 2027-02-28, and an
+  AWS Budget caps the period at $0.50.
+- `scripts/create_api_key.py`, which creates the API key parameter without printing it.
+- Integration tests now send the `x-api-key` header (read from `API_KEY`), and two
+  new ones check that a missing key gets `401` and a wrong key gets `403`.
+- ADR [0010](docs/decisions/0010-parameter-store-for-the-api-key.md).
+
+### Changed
+- **The API key moved from Secrets Manager to SSM Parameter Store** (SecureString,
+  standard tier). Secrets Manager's $0.40/month alone would have exceeded the demo's
+  three-month budget. The authorizer may only call `ssm:GetParameter` on that one
+  parameter. See ADR 0010.
+- Default region is now `eu-north-1` (`samconfig.toml`, deploy workflow, docs).
+- Lambda functions are tagged `Project=device-registry`.
 - **A browser interface** (`docs/site/app.html`), published at
   [`/app.html`](https://joun-mikhail.github.io/device-registry-serverless-api/app.html),
   so the project can be used without `curl`, an AWS account or an install. It runs a

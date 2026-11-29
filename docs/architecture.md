@@ -11,7 +11,7 @@
                           ▼
 ┌─────────────────────────────────────────────────────────────┐
 │              API Gateway HTTP API                           │
-│                  (eu-central-1)                             │
+│                  (eu-north-1)                               │
 │                                                             │
 │  POST   /devices          →  CreateDeviceFunction           │
 │  GET    /devices          →  ListDevicesFunction            │
@@ -138,7 +138,7 @@ GitHub Actions
         │
         └─ sam deploy → CloudFormation changeset
                           stack: device-registry-dev
-                          region: eu-central-1
+                          region: eu-north-1
 ```
 
 ## IAM Permissions (Least Privilege)

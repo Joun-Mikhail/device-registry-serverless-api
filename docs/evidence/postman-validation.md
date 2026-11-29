@@ -14,7 +14,7 @@ replace this file with screenshots of the results.
 3. Click the collection name → **Variables** tab.
 4. Set `base_url` to your deployed API URL:
    ```
-   https://<api-id>.execute-api.eu-central-1.amazonaws.com/dev
+   https://<api-id>.execute-api.eu-north-1.amazonaws.com/dev
    ```
 5. Save.
 

@@ -11,7 +11,7 @@ of the CloudWatch log groups showing structured log output.
 
 ### 1 — Log group list with retention (`cloudwatch-log-groups.png`)
 
-1. Open [CloudWatch → Log groups](https://eu-central-1.console.aws.amazon.com/cloudwatch/home?region=eu-central-1#logsV2:log-groups) in **eu-central-1**.
+1. Open [CloudWatch → Log groups](https://eu-north-1.console.aws.amazon.com/cloudwatch/home?region=eu-north-1#logsV2:log-groups) in **eu-north-1**.
 2. Filter by `/aws/lambda/device-registry`.
 3. Screenshot the list showing all five groups with **7-day retention**:
    - `/aws/lambda/device-registry-create-dev`
@@ -46,7 +46,7 @@ Send a `GET /devices/00000000-0000-0000-0000-000000000000` request, then:
 sam logs --stack-name device-registry-dev --name CreateDeviceFunction --tail
 
 # Or with AWS CLI directly
-aws logs tail /aws/lambda/device-registry-create-dev --follow --region eu-central-1
+aws logs tail /aws/lambda/device-registry-create-dev --follow --region eu-north-1
 ```
 
 ---

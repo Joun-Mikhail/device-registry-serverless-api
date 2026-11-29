@@ -13,6 +13,7 @@ revisit them.
 | [0004](0004-layered-architecture.md) | Layered handlers → validation → repository → model | Accepted |
 | [0005](0005-gsi-key-design.md) | Single GSI keyed on type + createdAt | Accepted |
 | [0006](0006-opaque-pagination-token.md) | Opaque base64 pagination token | Accepted |
-| [0007](0007-api-key-over-cognito.md) | API key authorizer, not Cognito | Accepted |
+| [0007](0007-api-key-over-cognito.md) | API key authorizer, not Cognito | Accepted, storage changed by 0010 |
 | [0008](0008-per-function-iam.md) | Per-function IAM policies | Accepted, with a known gap |
 | [0009](0009-browser-client-with-demo-backend.md) | A browser client that ships its own demo backend | Accepted |
+| [0010](0010-parameter-store-for-the-api-key.md) | Parameter Store for the API key, not Secrets Manager | Accepted |

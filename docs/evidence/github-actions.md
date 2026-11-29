@@ -79,5 +79,5 @@ UPDATE_IN_PROGRESS      AWS::CloudFormation::Stack           device-registry-dev
 UPDATE_COMPLETE         AWS::CloudFormation::Stack           device-registry-dev
 ---------------------------------------------------------------------------------------------------------------------------------
 
-Successfully created/updated stack - device-registry-dev in eu-central-1
+Successfully created/updated stack - device-registry-dev in eu-north-1
 ```

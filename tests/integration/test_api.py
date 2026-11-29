@@ -1,10 +1,11 @@
 """
 Integration tests — these hit the real deployed API endpoint.
 
-Set the API_BASE_URL environment variable before running:
+Set API_BASE_URL and API_KEY before running:
 
-    export API_BASE_URL=https://<api-id>.execute-api.eu-central-1.amazonaws.com/dev
-    pytest tests/integration/ -v
+    export API_BASE_URL=https://<api-id>.execute-api.eu-north-1.amazonaws.com/dev
+    export API_KEY=<value of the device-registry/api-key-dev secret>
+    pytest tests/integration/ -v --no-cov
 
 These tests are intentionally excluded from the CI unit-test run.
 """
@@ -17,6 +18,7 @@ import uuid
 import pytest
 
 BASE_URL = os.environ.get("API_BASE_URL", "").rstrip("/")
+API_KEY = os.environ.get("API_KEY", "")
 
 
 def skip_if_no_url():
@@ -24,15 +26,19 @@ def skip_if_no_url():
         pytest.skip("API_BASE_URL not set — skipping integration tests.")
 
 
-def _request(method: str, path: str, body: dict | None = None) -> tuple[int, dict]:
+_USE_DEFAULT_KEY = object()
+
+
+def _request(
+    method: str, path: str, body: dict | None = None, api_key: object = _USE_DEFAULT_KEY
+) -> tuple[int, dict]:
     url = f"{BASE_URL}{path}"
     data = json.dumps(body).encode() if body else None
-    req = urllib.request.Request(
-        url,
-        data=data,
-        method=method,
-        headers={"Content-Type": "application/json"},
-    )
+    headers = {"Content-Type": "application/json"}
+    key = API_KEY if api_key is _USE_DEFAULT_KEY else api_key
+    if key:
+        headers["x-api-key"] = str(key)
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(req) as resp:
             return resp.status, json.loads(resp.read())
@@ -123,3 +129,16 @@ def test_delete_device():
     assert status == 200
     gone_status, _ = _request("GET", f"/devices/{created['deviceId']}")
     assert gone_status == 404
+
+
+def test_missing_api_key_is_rejected():
+    skip_if_no_url()
+    status, _ = _request("GET", "/devices", api_key=None)
+    assert status == 401
+
+
+def test_wrong_api_key_is_rejected():
+    skip_if_no_url()
+    wrong_key = "not-the-real-key"
+    status, _ = _request("GET", "/devices", api_key=wrong_key)
+    assert status == 403

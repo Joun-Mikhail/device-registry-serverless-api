@@ -1,13 +1,13 @@
 {
   "info": {
     "name": "Device Registry API",
-    "description": "CRUD operations for the Serverless Device Registry API.\n\nSet the `base_url` collection variable to your deployed API Gateway URL:\nhttps://<api-id>.execute-api.eu-central-1.amazonaws.com/dev",
+    "description": "CRUD operations for the Serverless Device Registry API.\n\nSet the `base_url` collection variable to your deployed API Gateway URL:\nhttps://<api-id>.execute-api.eu-north-1.amazonaws.com/dev",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "base_url",
-      "value": "https://REPLACE_ME.execute-api.eu-central-1.amazonaws.com/dev",
+      "value": "https://REPLACE_ME.execute-api.eu-north-1.amazonaws.com/dev",
       "type": "string",
       "description": "Replace with your deployed API Gateway base URL (from sam deploy output or CloudFormation stack outputs)."
     },
