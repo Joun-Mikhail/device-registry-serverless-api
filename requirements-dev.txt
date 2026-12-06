@@ -1,7 +1,7 @@
 pytest>=9.2.0
 pytest-cov>=7.1.0
 moto[dynamodb,ssm]>=5.2.6
-boto3>=1.44.12
+boto3>=1.44.18
 
 # Contract testing (Sprint 2)
 openapi-spec-validator>=0.9.0
@@ -10,7 +10,7 @@ PyYAML>=6.0.4
 
 # Type checking
 mypy>=2.4.1
-boto3-stubs[dynamodb,ssm]>=1.44.12
+boto3-stubs[dynamodb,ssm]>=1.44.16
 
 # Lint + secret scanning (Sprint 3)
 ruff>=0.17.6
